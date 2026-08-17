@@ -1,0 +1,11 @@
+{
+  "profiles": [
+    {"id": "english", "name": "English", "enabled": true, "dictionaries": ["ngsl", "nawl", "phrases", "grammar"]},
+    {"id": "fe", "name": "FE", "enabled": false, "dictionaries": ["fe"]},
+    {"id": "ccna", "name": "CCNA", "enabled": true, "dictionaries": ["ccna"]},
+    {"id": "aws-saa", "name": "AWS SAA", "enabled": true, "dictionaries": ["aws"]},
+    {"id": "linux", "name": "Linux", "enabled": true, "dictionaries": ["linux"]},
+    {"id": "java", "name": "Java", "enabled": false, "dictionaries": ["java"]}
+  ],
+  "allowMultiple": true
+}
