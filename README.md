@@ -1,3 +1,60 @@
 # Learning OS
 
-資格学習の結果を取り込み、弱点分析とAnki生成を行う学習支援基盤です。
+個人の継続学習ログから弱点と復習優先度を推定する、資格横断Learning OS。
+
+## MVP
+
+- Chrome Extension (Manifest V3)
+- Content Script
+- Popup UI
+- Ping-t Adapter / resilient Parser
+- JSON保存
+- Keyword / Knowledge / Analytics Engines
+- Context Glossary
+- Error Log Export
+
+## Backend
+
+- FastAPI
+- SQLite
+- Weakness Engine
+- Pattern Classifier
+- Review Scheduler
+
+## Learning Pipeline
+
+```text
+Ping-t
+  -> Chrome Extension
+  -> normalized Question / AnswerLog
+  -> Learning OS API
+  -> Weakness Analysis
+  -> Review Priority
+  -> Anki
+```
+
+## Repository structure
+
+```text
+extension/   Chrome Extension
+backend/     FastAPI + SQLite + learning engines
+docs/        architecture / plugin specs
+```
+
+## Roadmap
+
+1. Anki export / sync boundary
+2. Extension -> Backend learning-event API
+3. Adaptive weakness calibration
+4. AI error analysis
+5. CCNA plugin
+6. LPIC plugin
+7. Azure plugin
+
+## Principles
+
+- Core learning logic is certification-agnostic.
+- Source-specific extraction stays in adapters/plugins.
+- Third-party question datasets and explanations are not distributed in this repository.
+- Personal learning histories remain user-owned data.
+- The architecture must remain portable to a future web application.
