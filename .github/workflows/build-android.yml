@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'distribution/android-build-input/**'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 9.4.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.4.1'
+
+      - name: Ensure Android SDK 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Restore Android project archive
+        run: |
+          cat distribution/android-build-input/part-*.b64 | base64 -d > /tmp/learning-os-android-v0.1.zip
+          unzip -t /tmp/learning-os-android-v0.1.zip
+
+      - name: Unpack Android project
+        run: |
+          rm -rf build-src
+          mkdir build-src
+          unzip -q /tmp/learning-os-android-v0.1.zip -d build-src
+          test -f build-src/learning-os-android-v0.1-project/settings.gradle
+
+      - name: Validate project
+        working-directory: build-src/learning-os-android-v0.1-project
+        run: python3 tests/validate_project.py
+
+      - name: Build installable APK
+        working-directory: build-src/learning-os-android-v0.1-project
+        run: gradle --no-daemon assembleDebug
+
+      - name: Collect APK
+        run: |
+          mkdir -p release
+          cp build-src/learning-os-android-v0.1-project/app/build/outputs/apk/debug/app-debug.apk release/LearningOS-Android-v0.1.apk
+          sha256sum release/LearningOS-Android-v0.1.apk > release/SHA256SUMS.txt
+          printf '%s\n' 'Learning OS Android v0.1 direct-install beta' 'Install the APK on Android 10 or later. You may need to allow installation of unknown apps for your browser/file manager.' > release/INSTALL.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LearningOS-Android-v0.1
+          path: release/
+          if-no-files-found: error
+          retention-days: 30
