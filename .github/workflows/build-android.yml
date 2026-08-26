@@ -39,7 +39,8 @@ jobs:
           cd distribution/android-build-input
           cat > /tmp/chunks.sha256 <<'EOF'
           94578ab19b3c606c745a8710a6935e5d3313b6d0280901a1af124833e764fa98  part-00.b64
-          4d3784d18338df508f155a371135952e59036fd8e7948f3e4b2e4c454d7b9787  part-01.b64
+          6d99cfa12bea57fc19debf383f65c9da06f043677cde7ecca24ee340482f37fc  part-01a.b64
+          06228a8695bcaa08f90daeaf5ae62873d2e5888a2fbda4ed9908edb9090c67f7  part-01b.b64
           1dcdaddb0e1f3f76050fb7eb1533ab0b49e600ffe0906f21ef9e690839128c23  part-02.b64
           9640bd66628d9e86c857d08add166ac886b4d6e939ce6fac850c3d48793042d4  part-03.b64
           30bd28a8c34e0fa792701c13ea47525afb88aa0313af05081b23b60dac99b181  part-04.b64
@@ -53,7 +54,12 @@ jobs:
 
       - name: Restore Android project archive
         run: |
-          cat distribution/android-build-input/part-*.b64 > /tmp/android.b64
+          {
+            cat distribution/android-build-input/part-00.b64
+            cat distribution/android-build-input/part-01a.b64
+            cat distribution/android-build-input/part-01b.b64
+            for n in 02 03 04 05 06 07 08 09; do cat "distribution/android-build-input/part-${n}.b64"; done
+          } > /tmp/android.b64
           test "$(wc -c < /tmp/android.b64)" = "90288"
           echo 'f1131e25f38856b33113fe8843d449fb26066612d460e5a1ceae5de6aea8cac4  /tmp/android.b64' | sha256sum -c -
           base64 -d /tmp/android.b64 > /tmp/learning-os-android-v0.1.zip
@@ -74,6 +80,10 @@ jobs:
       - name: Build installable APK
         working-directory: build-src/learning-os-android-v0.1-project
         run: gradle --no-daemon assembleDebug
+
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose build-src/learning-os-android-v0.1-project/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Collect APK
         run: |
