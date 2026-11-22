@@ -27,7 +27,7 @@ curl -i -X DELETE http://localhost:8080/tasks/1
 - GET /tasks/{id}: 不存在404
 - PATCH /tasks/{id}/complete: 完了に変更、なければ404
 - DELETE /tasks/{id}: 204、なければ404
-- H2は `data/` にファイル保存するため再起動後も保持される
+- H2は `tasks-db.mv.db` にファイル保存するため再起動後も保持される
 
 ## 演習
 1. タスクのタイトル変更APIを設計する
