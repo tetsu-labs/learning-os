@@ -1,0 +1,294 @@
+Front,Back,学習優先度,出題パターン,確認方法,分野,Tags
+Subnet Mask,IPアドレスのネットワーク部とホスト部を区別する値,最優先,CIDRからネットワークアドレスと利用可能ホスト数を計算する,異なるプレフィックスで手計算できる,ネットワーク基礎・計算,CCNA::IPv4
+Subnetting,ネットワークを複数の小さなサブネットへ分割すること,最優先,CIDRからネットワークアドレスと利用可能ホスト数を計算する,異なるプレフィックスで手計算できる,ネットワーク基礎・計算,CCNA::IPv4
+VLAN（Virtual Local Area Network）,1台のスイッチなどを論理的に複数のブロードキャストドメインへ分割する仕組み,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+VLAN（Virtual Local Area Network） ID（Identifier）,VLANを識別する番号,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Trunk Port,複数VLANのトラフィックを1本のリンクで運ぶポート,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+VLAN（Virtual Local Area Network） Tag,802.1Qでフレームに付加されるVLAN識別情報,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Native VLAN（Virtual Local Area Network）,802.1Qトランクで通常タグなしフレームとして扱われるVLAN,最優先,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::VLAN
+Default VLAN（Virtual Local Area Network）,Ciscoスイッチで初期状態のアクセスポートが所属するVLAN。通常VLAN 1,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Voice VLAN（Virtual Local Area Network）,IP電話などの音声トラフィック用に設定するVLAN,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Inter-VLAN（Virtual Local Area Network） Routing,異なるVLAN間をレイヤー3でルーティングして通信可能にすること,最優先,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+STP（Spanning Tree Protocol）,レイヤー2ネットワークのループを防止するプロトコル,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+Designated Port,各LANセグメントでRoot Bridgeへの最小コスト経路を提供する転送ポート,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+RSTP（Rapid Spanning Tree Protocol）,従来のSTPより高速な収束を目的とするIEEE 802.1w系のスパニングツリー,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+EtherChannel,複数の物理Ethernetリンクを1本の論理リンクとして束ねる技術,最優先,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,ネットワーク基礎・計算,CCNA::EtherChannel
+Routing Table,宛先ネットワークへの経路情報を保持する表,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Static Route,管理者が手動で設定する経路,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Default Route,より具体的な一致経路がない場合に使用する経路,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Administrative Distance,異なる経路情報源から同じ宛先を学習した際の信頼度を表すCiscoの値。小さい方を優先,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+OSPF（Open Shortest Path First）,リンクステート型のIGPで、リンク情報から最短経路を計算するルーティングプロトコル,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+OSPF（Open Shortest Path First） Neighbor,Helloなどにより認識したOSPF隣接ルーター,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+OSPF（Open Shortest Path First） Adjacency,LSA等を交換するために形成されるOSPFルーター間の隣接関係,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+OSPF（Open Shortest Path First） Hello Packet,OSPFでNeighbor発見・関係維持などに使うパケット,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+OSPF（Open Shortest Path First） Area,OSPFネットワークを階層化する論理的な範囲,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+OSPF（Open Shortest Path First） Cost,OSPFが最適経路選択に使用するメトリック。基本的に小さい経路を優先,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+DHCP（Dynamic Host Configuration Protocol）,IPアドレス・デフォルトゲートウェイ・DNSサーバー等の設定を端末へ自動配布する仕組み,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,IPサービス設定・用途,CCNA::IP_Services
+DHCP（Dynamic Host Configuration Protocol） Relay,異なるサブネットにあるDHCPクライアントとサーバー間のメッセージを中継する機能,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,IPサービス設定・用途,CCNA::IP_Services
+NAT（Network Address Translation）,IPパケットのアドレス情報を別のアドレスへ変換する技術,最優先,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+Static NAT（Network Address Translation）,内部アドレスとグローバルアドレスを固定的に1対1対応させるNAT,最優先,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+Dynamic NAT（Network Address Translation）,アドレスプールから動的にグローバルアドレスを割り当てるNAT,最優先,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+ACL（Access Control List）,パケットの条件に基づき通信を許可・拒否するアクセス制御リスト,最優先,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,ネットワーク基礎・計算,CCNA::ACL
+Standard ACL（Access Control List）,主に送信元IPv4アドレスを条件としてフィルタリングするACL,最優先,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,ネットワーク基礎・計算,CCNA::ACL
+Extended ACL（Access Control List）,送信元・宛先IPv4アドレス、プロトコル、ポート番号などを条件にできるACL,最優先,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,ネットワーク基礎・計算,CCNA::ACL
+Wildcard Mask,ACLやOSPFなどでIPv4アドレスのどのビットを照合するか指定するマスク,最優先,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,ネットワーク基礎・計算,CCNA::ACL
+IPv6（Internet Protocol version 6）,128ビットアドレスを使用するIPプロトコル,最優先,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+Port Security,スイッチポートで許可するMACアドレス数やMACアドレスを制限する機能,最優先,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security
+DHCP（Dynamic Host Configuration Protocol） Snooping,信頼できないポートからの不正DHCPサーバーメッセージなどを防止するL2セキュリティ機能,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,セキュリティ機能選択,CCNA::Security
+Floating Static Route,通常経路障害時のバックアップとして高いAD値を設定した静的経路,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Recursive Static Route,Next Hopだけを指定し再帰検索で送信インターフェースを決定する静的経路,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Fully Specified Static Route,Next Hopと出力インターフェースの両方を指定する静的経路,最優先,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+OSPF（Open Shortest Path First） Process ID（Identifier）,OSPFプロセスをルータ内部で識別する番号,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+OSPF（Open Shortest Path First） Network Type,OSPFインターフェースの動作方式を決めるネットワーク種別,最優先,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+EtherChannel Load Balancing,EtherChannel内の複数リンクへ通信を分散する仕組み,最優先,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+STP（Spanning Tree Protocol） Port Cost,STPがRoot Bridgeまでの最適経路判定に使うコスト,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+STP（Spanning Tree Protocol） Root Path Cost,スイッチからRoot Bridgeまでの累積パスコスト,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+STP（Spanning Tree Protocol） Port ID（Identifier）,STPのポート選出で使用される優先度とポート番号の識別値,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+Alternate Port,RSTPでRoot Portのバックアップとなるポート役割,最優先,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+ACL（Access Control List） Placement,標準ACLは宛先近く、拡張ACLは送信元近くに置くという基本原則,最優先,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Port Security Sticky MAC（Media Access Control）,学習したMACアドレスをrunning-configへ自動登録する機能,最優先,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Port Security Violation,許可されていないMACアドレスを検出した状態,最優先,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+DHCP（Dynamic Host Configuration Protocol） Snooping Binding Table,信頼できるDHCP割当情報を記録するテーブル,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+DHCPv6（Dynamic Host Configuration Protocol version 6）,IPv6環境でアドレスや各種情報を配布するプロトコル,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Stateful DHCPv6（Dynamic Host Configuration Protocol version 6）,DHCPv6サーバがIPv6アドレス自体を管理・割当する方式,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Stateless DHCPv6（Dynamic Host Configuration Protocol version 6）,SLAACと組み合わせ追加情報のみDHCPv6で配布する方式,最優先,DHCPの割当・リレー・保護機能の動作を区別する,show ip dhcp binding等で割当状況を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+NAT（Network Address Translation） Overload,複数内部端末を1つまたは少数のグローバルIPへPAT変換する方式,最優先,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+PoE（Power over Ethernet）,Ethernetケーブルでデータ通信と同時に端末へ給電する技術,重要,PoEの給電方式と対応機器の用途を判別する,PSEとPDの役割を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+SOHO（Small Office/Home Office）,小規模オフィスや家庭向けのネットワーク構成,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Two-tier Architecture,Access層とDistribution層を中心に構成する2階層ネットワーク,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Three-tier Architecture,Access・Distribution・Coreの3階層で構成するネットワーク,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Spine-Leaf Architecture,各Leafが全Spineへ接続するデータセンター向け構成,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Single-mode Fiber（SMF: Single-Mode Fiber）,長距離通信に適した光ファイバ,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Multimode Fiber（MMF: Multi-Mode Fiber）,比較的短距離で使われる光ファイバ,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Copper Cable,電気信号で通信する銅線ケーブル,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Duplex Mismatch,両端の全二重・半二重設定不一致による通信障害,重要,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Interface Error,CRCエラーなどインターフェース上で発生する通信異常,重要,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+CRC（Cyclic Redundancy Check）,フレームの誤り検出に使う検査方式,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+MTU（Maximum Transmission Unit）,1回に転送できるIPパケットの最大サイズ,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+MSS（Maximum Segment Size）,TCPセグメントで運べるデータ部分の最大サイズ,重要,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::A
+Default Gateway Selection,宛先が異なるネットワークの場合に送信先となるルータを選ぶ考え方,重要,トポロジーと経路情報をもとに、正しい転送・設定を選択する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Host Route,特定の1ホストだけを宛先とする/32または/128の経路,重要,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Equal-Cost Multi-Path（ECMP）,同一コストの複数経路を利用する方式,重要,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Point-to-Point Network,2台の機器間を1対1で接続するネットワーク形態,重要,トポロジーと経路情報をもとに、正しい転送・設定を選択する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Passive Interface,ルーティング更新やHello送信を抑止するインターフェース設定,重要,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+FHRP（First Hop Redundancy Protocol）,デフォルトゲートウェイを冗長化するプロトコル群の総称,重要,トポロジーと経路情報をもとに、正しい転送・設定を選択する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+HSRP（Hot Standby Router Protocol）,Cisco系のデフォルトゲートウェイ冗長化プロトコル,重要,トポロジーと経路情報をもとに、正しい転送・設定を選択する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+Virtual IP（Virtual Internet Protocol） Address,FHRPで複数ルータが共有する仮想IPアドレス,重要,トポロジーと経路情報をもとに、正しい転送・設定を選択する,意味と用途を説明できる,経路制御・転送判断,CCNA::IP_Connectivity Priority::A
+PAgP（Port Aggregation Protocol）,Cisco独自のEtherChannelネゴシエーションプロトコル,重要,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+LACP（Link Aggregation Control Protocol） Active,LACPで相手へ積極的にネゴシエーションするモード,重要,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+LACP（Link Aggregation Control Protocol） Passive,LACPで相手からのネゴシエーションに応答するモード,重要,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+Discarding State,RSTPでフレーム転送を行わないポート状態,重要,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+Root Guard,意図しないスイッチがRoot Bridgeになるのを防ぐSTP保護機能,重要,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+Loop Guard,BPDU停止などによるSTPループ発生を防止する機能,重要,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+CDP（Cisco Discovery Protocol）,Cisco機器同士で隣接情報を交換するレイヤ2プロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+LLDP（Link Layer Discovery Protocol）,ベンダー非依存で隣接機器情報を交換するレイヤ2プロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::A
+NTP（Network Time Protocol）,ネットワーク機器の時刻を同期するプロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+SNMP（Simple Network Management Protocol）,ネットワーク機器の監視・管理情報を取得するプロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+Syslog,ネットワーク機器のログを収集・転送する仕組み,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+SNMP（Simple Network Management Protocol） Manager,SNMPで管理対象機器を監視する側,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+SNMP（Simple Network Management Protocol） Agent,SNMP管理対象機器上で情報を提供するソフトウェア,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+SNMP（Simple Network Management Protocol） Trap,機器側から管理サーバへ自発的に送信する通知,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+QoS（Quality of Service）,通信種別に応じて優先制御・帯域制御を行う仕組み,重要,QoSの分類・マーキング・キューイング・シェーピングを区別する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+Classification,QoSでトラフィックを分類する処理,重要,QoSの分類・マーキング・キューイング・シェーピングを区別する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+Marking,QoSでパケットに優先度情報を付与する処理,重要,QoSの分類・マーキング・キューイング・シェーピングを区別する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+DSCP（Differentiated Services Code Point）,IPヘッダでQoS優先度を表す値,重要,QoSの分類・マーキング・キューイング・シェーピングを区別する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+CoS（Class of Service）,802.1Qタグ内でL2の優先度を示す値,重要,QoSの分類・マーキング・キューイング・シェーピングを区別する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+FTP（File Transfer Protocol）,TCPを利用する標準的なファイル転送プロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+TFTP（Trivial File Transfer Protocol）,UDPを利用する簡易ファイル転送プロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+HTTP（Hypertext Transfer Protocol）,Web通信で使われるアプリケーション層プロトコル,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+HTTPS（Hypertext Transfer Protocol Secure）,TLSで暗号化されたHTTP通信,重要,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+TCP（Transmission Control Protocol） Port 22,SSHで使用する代表的なTCPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+TCP（Transmission Control Protocol） Port 23,Telnetで使用する代表的なTCPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+UDP（User Datagram Protocol） Port 53,DNSで主に使用するUDPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+UDP（User Datagram Protocol） Port 67/68,DHCPサーバ/クライアントで使用するUDPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+TCP（Transmission Control Protocol） Port 80,HTTPで使用するTCPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+TCP（Transmission Control Protocol） Port 443,HTTPSで使用するTCPポート番号,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::A
+ACE（Access Control Entry）,ACLを構成する個々のpermit/denyルール,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Shutdown Violation Mode,Port Security違反時にポートをerr-disabled状態にするモード,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Restrict Violation Mode,違反フレームを破棄しカウンタやログを残すPort Securityモード,重要,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Protect Violation Mode,違反フレームを破棄するが通知を最小限にするPort Securityモード,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Trusted Port,DHCP Snoopingで正規DHCPサーバ側として信頼するポート,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Untrusted Port,DHCP Snoopingでクライアント側として扱う非信頼ポート,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+ARP（Address Resolution Protocol） Spoofing,偽のARP情報で通信を横取り・妨害する攻撃,重要,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+WPA2-PSK（Wi-Fi Protected Access 2 Pre-Shared Key）,事前共有鍵を使うWPA2認証方式,重要,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+WPA2-Enterprise（Wi-Fi Protected Access 2 Enterprise）,802.1X/RADIUSを使う企業向けWPA2認証方式,重要,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+802.1X,ポートベースのネットワークアクセス認証規格,重要,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Supplicant,802.1Xで認証を要求するクライアント,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Authenticator,802.1Xでクライアントと認証サーバを仲介する機器,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Authentication Server,802.1Xで資格情報を検証する認証サーバ,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+NGFW（Next-Generation Firewall）,アプリ識別など高度な機能を備える次世代ファイアウォール,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+IPS（Intrusion Prevention System）,不正通信を検知して遮断する侵入防止システム,重要,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security_Fundamentals Priority::A
+Network,複数の機器を接続して通信できるようにしたもの,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+LAN（Local Area Network）,家・会社など比較的狭い範囲のネットワーク,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+WAN（Wide Area Network）,離れたLAN同士を接続する広域ネットワーク,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Ethernet,有線LANで広く使われる通信規格,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Host,ネットワークに接続され通信する端末,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+NIC（Network Interface Card）,PCなどをネットワークへ接続するインターフェース,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Bandwidth,通信路が理論上転送できるデータ量,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Throughput,実際に転送できたデータ量,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Latency,データが届くまでの遅延時間,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Frame,主にレイヤー2で扱うデータ単位,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Packet,主にレイヤー3で扱うデータ単位,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Segment,TCPで扱うデータ単位,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+Encapsulation,上位層のデータに各層のヘッダなどを付加すること,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+OSI（Open Systems Interconnection） Model,ネットワーク機能を7階層に分類した参照モデル,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+TCP/IP（Transmission Control Protocol/Internet Protocol） Model,TCP/IP通信を階層化したモデル,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals
+IPv4（Internet Protocol version 4）,32ビットのIPアドレスを使用するプロトコル,基礎,IPv4アドレス範囲・プライベート／パブリック・到達性を判定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+IP（Internet Protocol） Address,ネットワーク上で機器を識別する論理アドレス,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+Prefix Length,ネットワーク部のビット数。例：/24,基礎,CIDRからネットワークアドレスと利用可能ホスト数を計算する,異なるプレフィックスで手計算できる,ネットワーク基礎・計算,CCNA::IPv4
+Network Address,サブネットそのものを表すアドレス,基礎,CIDRからネットワークアドレスと利用可能ホスト数を計算する,異なるプレフィックスで手計算できる,ネットワーク基礎・計算,CCNA::IPv4
+Broadcast Address,同一サブネット内の全端末宛てに使用するIPv4アドレス,基礎,CIDRからネットワークアドレスと利用可能ホスト数を計算する,異なるプレフィックスで手計算できる,ネットワーク基礎・計算,CCNA::IPv4
+Host Address,個々の端末に割り当てられるIPアドレス,基礎,プレフィックス長からネットワーク・ブロードキャスト・利用可能ホスト数を計算する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+Default Gateway,別ネットワークへ通信するときにパケットを送るルーターなどのL3機器,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+Private Address,インターネットで直接ルーティングされない内部ネットワーク用IPv4アドレス,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+Public Address,インターネット上で使用されるグローバルなIPアドレス,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+Loopback,自分自身を示すためなどに使用する論理アドレス／インターフェース,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv4
+MAC（Media Access Control） Address,Ethernetでインターフェースを識別するレイヤー2アドレス,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+ARP（Address Resolution Protocol）,IPv4アドレスに対応するMACアドレスを調べる仕組み,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+ARP（Address Resolution Protocol） Table,IPv4アドレスとMACアドレスの対応を保持する表,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Unicast,1つの送信元から1つの宛先への通信,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Broadcast,同一ブロードキャストドメインの全端末への通信,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Multicast,特定グループに属する複数の受信者への通信,基礎,IPv6アドレス種別・省略表記・プレフィックス・デフォルトゲートウェイを判別する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Collision Domain,Ethernetでフレーム衝突の影響を共有する範囲,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Broadcast Domain,レイヤー2ブロードキャストが届く範囲,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Full Duplex,送信と受信を同時に行える通信方式,基礎,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Half Duplex,送信と受信を同時には行わない通信方式,基礎,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Ethernet
+Switch,主にMACアドレスを基にEthernetフレームを転送する機器,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+MAC（Media Access Control） Address Table,MACアドレスとスイッチポートなどの対応を保持する表,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+Learning,受信フレームの送信元MACアドレスをスイッチが学習する処理,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+Forwarding,適切なポートへフレームを転送する処理,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+Flooding,必要に応じて受信ポート以外の複数ポートへフレームを送る処理,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+L2（Layer 2） Switch,主にMACアドレスを基準にフレームを転送するスイッチ,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+L3（Layer 3） Switch,レイヤー2スイッチングに加えてIPルーティングも実行できるスイッチ,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Switching
+Access Port,通常1つのVLANに所属し、端末などを接続するスイッチポート,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::VLAN
+IEEE（Institute of Electrical and Electronics Engineers） 802.1Q,EthernetフレームにVLAN識別情報を付加してトランクで運ぶ標準規格,基礎,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Router-on-a-stick,ルーターの1つの物理インターフェースをトランク接続し、サブインターフェースで複数VLAN間をルーティングする方式,基礎,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Sub-interface,1つの物理インターフェース上に作成する論理インターフェース,基礎,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::VLAN
+SVI（Switched Virtual Interface）,スイッチ上でVLANに対応して作成する仮想レイヤー3インターフェース,基礎,VLANの所属、トランクの許可範囲、VLAN間ルーティングを判定する,show vlan briefとshow interfaces trunkで確認する,ネットワーク基礎・計算,CCNA::VLAN
+Layer 2 Loop,冗長なL2経路などによってフレームが循環し続ける状態,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::STP
+Broadcast Storm,ブロードキャストなどが大量に循環・増加しネットワークを圧迫する状態,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::STP
+BPDU（Bridge Protocol Data Unit）,STPでスイッチ同士が交換する制御情報,基礎,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+Root Bridge,STPトポロジの基準として選出されるスイッチ,基礎,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+Bridge ID（Identifier）,STPでブリッジを識別しRoot Bridge選出などに使う値,基礎,ルートブリッジとポート役割・状態を決定し、ループ防止機能を選ぶ,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::STP
+Root Port,非Root Bridge上でRoot Bridgeへの最小コスト経路となるポート,基礎,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+PortFast,エッジポートをListening/Learning待ちなしで素早くForwardingへ移行させるCisco機能,基礎,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+BPDU（Bridge Protocol Data Unit） Guard,PortFast等のエッジポートでBPDU受信時にポートを保護する機能,基礎,STP・RSTPの構成図からルートブリッジ、ポート役割、ループ防止動作を判断する,show spanning-treeでルートとポート役割を確認する,ネットワーク基礎・計算,CCNA::STP
+LACP（Link Aggregation Control Protocol）,EtherChannelを動的に構成できるIEEE標準のリンク集約プロトコル,基礎,リンク集約の成立条件、LACPモード、障害時の動作を判断する,show etherchannel summaryで状態を確認する,ネットワーク基礎・計算,CCNA::EtherChannel
+Router,異なるIPネットワーク間でパケットを転送するレイヤー3機器,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Routing,宛先IPネットワークへの経路を選択してパケットを転送する処理,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Route,宛先ネットワークへの経路情報,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Next Hop,経路上で次にパケットを渡すルーター等のIPアドレス,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Exit Interface,パケットを送り出すインターフェース,基礎,Cisco IOSの設定・確認コマンドとshow出力を読み、設定ミスを特定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Routing
+Directly Connected,ルーターのインターフェースに直接接続されているネットワーク,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Routing
+Dynamic Routing,ルーティングプロトコルを使って経路を動的に学習する方式,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Longest Prefix Match,宛先に一致する経路のうちプレフィックス長が最も長い経路を優先する原則,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Metric,同一ルーティングプロトコル内などで最適経路選択に使う評価値,基礎,ルーティングテーブルから最長一致、AD、メトリックを判断する,show ip routeで経路選択を説明する,ネットワーク基礎・計算,CCNA::Routing
+Link-state,各ルーターがネットワークのリンク状態情報を共有し経路計算する方式,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::OSPF
+Router ID（Identifier）,OSPFルーターを識別する32ビットの値,基礎,OSPFの隣接関係、ルータID、エリア、経路選択を判断する,show ip ospf neighborとshow ip routeを確認する,ネットワーク基礎・計算,CCNA::OSPF
+Area 0,OSPFのバックボーンエリア,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::OSPF
+DR（Designated Router）,ブロードキャスト/NBMAネットワークでLSA交換を効率化するため選出される代表ルーター,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::OSPF
+BDR（Backup Designated Router）,DR障害時に代替となるバックアップ代表ルーター,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::OSPF
+SPF（Shortest Path First）,リンクステート情報から最短経路ツリーを計算するアルゴリズム,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::OSPF
+TCP（Transmission Control Protocol）,信頼性・順序制御などを提供するコネクション型のトランスポート層プロトコル,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+UDP（User Datagram Protocol）,接続確立や再送制御を基本的に行わないコネクションレス型のトランスポート層プロトコル,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+Port Number,トランスポート層でアプリケーションやサービスを識別する番号,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+Three-way Handshake,TCP接続確立時のSYN→SYN/ACK→ACKの交換,基礎,プロトコル・ヘッダ・通信単位・宛先解決の動きを対応づける,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+SYN（Synchronize）,TCPで接続確立時のシーケンス番号同期などに使用するフラグ,基礎,要件に合うサービスを選び、基本動作と設定を判断する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+ACK（Acknowledgment）,TCPで確認応答を示すフラグ,基礎,要件に合うサービスを選び、基本動作と設定を判断する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+"DORA（Discover, Offer, Request, Acknowledge）",DHCPで基本となるDiscover→Offer→Request→ACKの流れ,基礎,要件に合うサービスを選び、基本動作と設定を判断する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+DNS（Domain Name System）,名前とIPアドレスなどの情報を対応付けて名前解決する仕組み,基礎,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services
+PAT（Port Address Translation）,IPアドレスとポート番号を変換し、多数の内部端末で少数のグローバルIPv4アドレスを共有する方式,基礎,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+Inside Local,NAT内部ホストに内部ネットワーク側で割り当てられているアドレス,基礎,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+Inside Global,NAT内部ホストを外部ネットワークから表現するグローバルアドレス,基礎,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,ネットワーク基礎・計算,CCNA::NAT
+Permit,ACLで条件に一致する通信を許可する指定,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::ACL
+Deny,ACLで条件に一致する通信を拒否する指定,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::ACL
+Implicit Deny,ACL末尾に暗黙的に存在する、許可されなかった通信を拒否する規則,基礎,ACLの照合順序、送信元・宛先、ポート、暗黙の拒否を判定する,show access-listsと適用方向を確認する,ネットワーク基礎・計算,CCNA::ACL
+Inbound,インターフェースへ入ってくる方向,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::ACL
+Outbound,インターフェースから出ていく方向,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::ACL
+Global Unicast Address,グローバルに一意で、通常インターネット上でもルーティング可能なIPv6ユニキャストアドレス,基礎,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+Link-local Address,同一リンク内の通信やNDPなどに使用するIPv6アドレス。FE80::/10,基礎,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+Anycast,同じアドレスを複数ノードに割り当て、ルーティング上最も近いノードへ配送する方式,基礎,IPv6アドレス種別・省略表記・プレフィックス・デフォルトゲートウェイを判別する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::IPv6
+SLAAC（Stateless Address Autoconfiguration）,IPv6端末がRAなどを利用して自身のIPv6アドレス等を自動設定する仕組み,基礎,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+NDP（Neighbor Discovery Protocol）,IPv6で近隣探索、ルーター探索、アドレス解決などを行うICMPv6ベースの仕組み,基礎,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+ICMPv6（Internet Control Message Protocol version 6）,IPv6のエラー通知・診断・NDPなどに使用される制御プロトコル,基礎,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::IPv6
+WLAN（Wireless Local Area Network）,無線通信を使用するLAN,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+AP（Access Point）,無線クライアントを有線ネットワークなどへ接続する無線アクセスポイント,基礎,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+SSID（Service Set Identifier）,無線LANを識別するネットワーク名,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+BSSID（Basic Service Set Identifier）,特定の無線BSSを識別する識別子。一般にAP無線インターフェースのMACアドレスに基づく,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+Wireless Channel,Wi-Fi通信で使用する周波数帯内のチャネル,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+WLC（Wireless LAN Controller）,複数の無線アクセスポイントを集中管理するWireless LAN Controller,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+WPA2（Wi-Fi Protected Access 2）,IEEE 802.11無線LANで広く使用されるセキュリティ方式,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+WPA3（Wi-Fi Protected Access 3）,WPA2の後継となる無線LANセキュリティ方式,基礎,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Wireless
+"CIA（Confidentiality, Integrity, Availability） Triad",Confidentiality（機密性）・Integrity（完全性）・Availability（可用性）の3要素,基礎,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+Authentication,利用者や機器が誰であるかを確認する認証,基礎,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+Authorization,認証された主体に何を許可するか決定する認可,基礎,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+Accounting,利用状況や操作などを記録・追跡する仕組み,基礎,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+"AAA（Authentication, Authorization, Accounting）",Authentication・Authorization・Accountingを組み合わせたアクセス制御の枠組み,基礎,攻撃・認証要件に対応する保護機能を選び、違反時の動作を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+RADIUS（Remote Authentication Dial-In User Service）,ネットワークアクセスのAAAで広く利用されるプロトコル,基礎,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security
+TACACS+（Terminal Access Controller Access-Control System Plus）,ネットワーク機器管理のAAAなどで利用されるCisco由来のプロトコル,基礎,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security
+SSH（Secure Shell）,暗号化された安全なリモートCLI接続などに使用するプロトコル,基礎,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,セキュリティ機能選択,CCNA::Security
+VPN（Virtual Private Network）,共有ネットワーク上に暗号化などを用いて論理的な専用通信路を構築する技術,基礎,脅威や要件に適した対策を選び、設定の効果を判断する,意味と用途を説明できる,セキュリティ機能選択,CCNA::Security
+DAI（Dynamic ARP Inspection）,DHCP Snoopingバインディング等を利用してARPを検査しARPスプーフィングを防ぐ機能,基礎,認証・L2保護の用途と違反時の動作を判別する,保護対象と動作を説明する,セキュリティ機能選択,CCNA::Security
+Cisco IOS（Internetwork Operating System）,Ciscoルーターやスイッチなどで使用されるネットワークOSファミリー,基礎,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,ネットワーク基礎・計算,CCNA::IOS
+CLI（Command-Line Interface）,文字ベースのコマンドを入力して機器を操作するインターフェース,基礎,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,ネットワーク基礎・計算,CCNA::IOS
+Running-config,現在RAM上で動作しているCisco IOS機器の設定,基礎,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,ネットワーク基礎・計算,CCNA::IOS
+Startup-config,起動時に読み込むためNVRAM等へ保存されている設定,基礎,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,ネットワーク基礎・計算,CCNA::IOS
+Control Plane,ルーティングプロトコルなど、転送判断に必要な制御情報を処理する領域,基礎,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+Data Plane,実際のユーザートラフィックを転送する領域,基礎,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+Management Plane,機器の設定・監視・管理に関する通信や機能を扱う領域,基礎,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+SDN（Software-Defined Networking）,ネットワーク制御をソフトウェアで抽象化・集中化しやすくするアーキテクチャの考え方,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+Controller,SDN等でネットワーク機器を集中制御・管理するシステム,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+API（Application Programming Interface）,ソフトウェア同士が機能やデータをやり取りするためのインターフェース,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+REST（Representational State Transfer） API（Application Programming Interface）,HTTPメソッド等を使ってリソースを操作するREST原則に基づくAPI,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+JSON（JavaScript Object Notation）,キーと値などで構造化データを表現する軽量なデータ形式,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+"CRUD（Create, Read, Update, Delete）",Create・Read・Update・Deleteという基本的なデータ操作,基礎,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+Ansible,エージェントレスで構成管理やネットワーク自動化などに利用できるツール,基礎,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation
+IPv4（Internet Protocol version 4） RFC1918 Private Address,RFC1918で定義されたIPv4プライベートアドレス範囲,標準,IPv4アドレス範囲・プライベート／パブリック・到達性を判定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+APIPA（Automatic Private IP Addressing）,DHCP失敗時などに169.254.0.0/16を自己割当する仕組み,標準,IPv4アドレス範囲・プライベート／パブリック・到達性を判定する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+TTL（Time To Live）,IPv4でループ防止のためルータ通過ごとに減少する値,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+Hop Limit,IPv6でTTLに相当するルータ通過回数制限,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+Solicited-Node Multicast,IPv6のNeighbor Discoveryなどで利用される特殊なマルチキャスト,標準,IPv6アドレス種別・省略表記・プレフィックス・デフォルトゲートウェイを判別する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+EUI-64（Extended Unique Identifier 64-bit）,MACアドレス等を基にIPv6インターフェースIDを生成する方式,標準,IPv6アドレスの種類・省略表記・自動設定・近隣探索を判定する,show ipv6 interface briefでアドレスを確認する,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+RA（Router Advertisement）,IPv6ルータがプレフィックスなどを通知するNDPメッセージ,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+RS（Router Solicitation）,IPv6端末がRouter Advertisementを要求するNDPメッセージ,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+NS（Neighbor Solicitation）,IPv6で近隣探索や重複アドレス検出に使うICMPv6メッセージ,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+NA（Neighbor Advertisement）,Neighbor Solicitationへの応答などに使うICMPv6メッセージ,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+DAD（Duplicate Address Detection）,IPv6で同一アドレスが既に使われていないか確認する処理,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+Anycast Gateway,複数装置が同じIPを提供し最寄り装置へ到達させる考え方,標準,IPv6アドレス種別・省略表記・プレフィックス・デフォルトゲートウェイを判別する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+CAPWAP（Control And Provisioning of Wireless Access Points）,APとWLC間の制御・データ通信に使うプロトコル,標準,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+Lightweight AP（Lightweight Access Point）,WLCから集中管理されるAP,標準,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+Autonomous AP（Autonomous Access Point）,単体で設定・制御機能を持つAP,標準,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+2.4 GHz Band,到達距離が比較的長いが干渉しやすい無線LAN周波数帯,標準,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+5 GHz Band,利用可能チャネルが多く高速通信に向く無線LAN周波数帯,標準,無線LANの認証・暗号化・チャネル・AP/WLC構成を比較する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+Nonoverlapping Channels,相互干渉しにくい無線チャネルの組み合わせ,標準,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+CSMA/CA（Carrier Sense Multiple Access with Collision Avoidance）,無線LANで衝突を回避するためのアクセス制御方式,標準,スイッチ構成図・設定・show出力から通信可否を判断する,意味と用途を説明できる,L2設定・障害切り分け,CCNA::Network_Access Priority::B
+CSMA/CD（Carrier Sense Multiple Access with Collision Detection）,旧来の共有Ethernetで衝突検出に使われた方式,標準,用語の定義を識別し、通信の流れ・機器の役割を判断する,意味と用途を説明できる,ネットワーク基礎・計算,CCNA::Network_Fundamentals Priority::B
+Telnet,暗号化せずにリモートCLI接続するプロトコル,標準,IOSの管理・設定・保存・確認コマンドを選ぶ,該当するIOSコマンドを実行・説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::B
+SCP（Secure Copy Protocol）,SSHを利用して暗号化ファイル転送を行うプロトコル,標準,要件に合うサービスを選び、基本動作と設定を判断する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::B
+DNS（Domain Name System） A Record,ホスト名をIPv4アドレスへ対応付けるDNSレコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::B
+DNS（Domain Name System） AAAA Record,ホスト名をIPv6アドレスへ対応付けるDNSレコード,標準,攻撃・認証要件に対応する保護機能を選び、違反時の動作を判断する,意味と用途を説明できる,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Inside Global Address,NATで外部から見える内部ホストのグローバルアドレス,標準,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Outside Global Address,外部ホストに割り当てられた実際のグローバルアドレス,標準,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Outside Local Address,内部側から見た外部ホストのアドレス,標準,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,IPサービス設定・用途,CCNA::IP_Services Priority::B
+Controller-Based Networking,コントローラからネットワーク機器を集中制御するアーキテクチャ,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Traditional Networking,各ネットワーク機器を個別に設定・制御する従来型アーキテクチャ,標準,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Underlay Network,SDNなどで物理的な到達性を提供する基盤ネットワーク,標準,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Overlay Network,Underlay上に論理的に構築される仮想ネットワーク,標準,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Northbound API（Application Programming Interface）,コントローラと上位アプリケーション間で利用するAPI,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Southbound API（Application Programming Interface）,コントローラとネットワーク機器間で利用するAPI,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） GET,REST APIでリソースを取得するHTTPメソッド,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） POST,REST APIで主に新規リソースを作成するHTTPメソッド,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） PUT,REST APIでリソース全体を更新・置換するHTTPメソッド,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） PATCH,REST APIでリソースの一部を更新するHTTPメソッド,標準,NAT変換表から内部・外部アドレスとポート変換を読み取る,show ip nat translationsで変換を確認する,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） DELETE,REST APIでリソースを削除するHTTPメソッド,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） Status Code 200,HTTPで要求が成功したことを示す代表的ステータスコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） Status Code 201,HTTPでリソース作成成功を示す代表的ステータスコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） Status Code 400,HTTPで不正なリクエストを示す代表的ステータスコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） Status Code 401,HTTPで認証が必要または失敗したことを示すコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+HTTP（Hypertext Transfer Protocol） Status Code 404,HTTPでリソースが見つからないことを示すコード,標準,サービスの用途・ポート番号・セキュリティ特性を比較する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+YAML（YAML Ain't Markup Language）,設定管理や自動化で使われる人間可読なデータ記述形式,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+XML（Extensible Markup Language）,タグで構造化データを表現するマークアップ形式,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Data Serialization,データ構造をJSONやXMLなど転送・保存可能な形式へ変換すること,標準,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Ansible Playbook,Ansibleで自動化処理をYAML形式で記述するファイル,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Terraform,Infrastructure as Codeでインフラ構成を定義・管理するツール,標準,自動化のデータ形式・HTTPメソッド・API・コントローラの役割を判別する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
+Infrastructure as Code（IaC）,インフラ構成をコードとして定義・管理する考え方,標準,構成例やデータを読み、技術の役割と利用場面を判断する,意味と用途を説明できる,自動化・データ形式,CCNA::Automation_Programmability Priority::B
