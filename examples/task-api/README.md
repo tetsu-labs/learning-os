@@ -21,6 +21,20 @@ curl -i -X PATCH http://localhost:8080/tasks/1/complete
 curl -i -X DELETE http://localhost:8080/tasks/1
 ```
 
+## MySQL + Docker Compose
+
+ローカルでMySQL版を動かすには、Docker Desktopを起動した後に次を実行します。
+
+```bash
+cp .env.example .env
+# .env のパスワードを変更
+docker compose up --build -d
+docker compose ps
+docker compose logs --tail=100 app
+```
+
+詳細は [MySQL/Compose実習](docs/mysql-compose.md) を参照。基本起動はH2、Compose起動はMySQLです。
+
 ## 動作仕様
 - POST /tasks: 201とLocation、空白や201文字以上は400
 - GET /tasks: 200
@@ -38,4 +52,4 @@ curl -i -X DELETE http://localhost:8080/tasks/1
 ## 制限
 ローカル学習用で認証・認可は未実装。公開インターネットにそのままデプロイしないこと。
 `ddl-auto=update`は開発専用。実務ではFlyway等によるマイグレーションを採用する。
-この提出環境ではMavenが無いためSpring Bootのビルド・テストは未実行。
+GitHub Actionsで `mvn test` を実行する設定があります。CI成功は別途確認が必要です。
