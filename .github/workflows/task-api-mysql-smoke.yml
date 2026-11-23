@@ -1,0 +1,62 @@
+name: Task API MySQL smoke
+on:
+  push:
+    paths:
+      - 'examples/task-api/**'
+      - '.github/workflows/task-api-mysql-smoke.yml'
+  pull_request:
+    paths:
+      - 'examples/task-api/**'
+      - '.github/workflows/task-api-mysql-smoke.yml'
+  workflow_dispatch:
+
+jobs:
+  mysql-smoke:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/task-api
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start MySQL and app
+        run: docker compose up -d --build
+      - name: Wait for API
+        run: |
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/tasks >/dev/null; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs --no-color
+          exit 1
+      - name: Check CRUD and validation
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error
+          base = 'http://127.0.0.1:8080/tasks'
+          def call(method, path='', payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(base + path, data=data, method=method,
+                  headers={'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req) as res:
+                      return res.status, json.loads(res.read() or b'null')
+              except urllib.error.HTTPError as ex:
+                  return ex.code, None
+          status, task = call('POST', payload={'title':'Study MySQL'})
+          assert status == 201, (status, task)
+          ident = task['id']
+          assert call('GET', f'/{ident}')[0] == 200
+          status, task = call('PATCH', f'/{ident}/complete')
+          assert status == 200 and task['completed'] is True
+          assert call('POST', payload={'title':'   '})[0] == 400
+          assert call('GET', '/999999999')[0] == 404
+          assert call('DELETE', f'/{ident}')[0] == 204
+          assert call('GET', f'/{ident}')[0] == 404
+          print('API smoke assertions passed')
+          PY
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Clean up
+        if: always()
+        run: docker compose down
