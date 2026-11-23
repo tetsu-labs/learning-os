@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: taskdb
+      MYSQL_USER: taskuser
+      MYSQL_PASSWORD: ${DB_PASSWORD:-localdevpassword}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-localrootpassword}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_HOST: db
+      DB_NAME: taskdb
+      DB_USER: taskuser
+      DB_PASSWORD: ${DB_PASSWORD:-localdevpassword}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
