@@ -3,7 +3,10 @@ from .db import init_db, upsert_bundle, load_bundle
 from .models import LearningBundle
 from .engines import WeaknessEngine, PatternClassifier, ReviewScheduler
 
+from .shared import router, store
+
 app = FastAPI(title="Learning OS API", version="0.1.0")
+app.include_router(router)
 weakness_engine = WeaknessEngine()
 pattern_classifier = PatternClassifier()
 review_scheduler = ReviewScheduler()
@@ -11,6 +14,7 @@ review_scheduler = ReviewScheduler()
 @app.on_event("startup")
 def startup() -> None:
     init_db()
+    store.initialize()
 
 @app.get("/health")
 def health():
