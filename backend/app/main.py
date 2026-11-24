@@ -38,3 +38,10 @@ def patterns(certification_id: str):
 def reviews(certification_id: str, limit: int = Query(20, ge=1, le=100)):
     bundle = load_bundle(certification_id)
     return {"items": review_scheduler.schedule(weakness_engine.analyze(bundle, "knowledgeNode"), limit)}
+
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard():
+    return FileResponse(Path(__file__).with_name("dashboard.html"), media_type="text/html")
