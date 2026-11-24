@@ -62,8 +62,14 @@
   };
   let todos = readTodos();
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); }
-    catch (error) { showStatus('保存できませんでした。ブラウザ設定を確認してください。'); console.error(error); }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+      return true;
+    } catch (error) {
+      showStatus('保存できませんでした。ブラウザ設定を確認してください。');
+      console.error(error);
+      return false;
+    }
   };
   const showStatus = message => { els.status.textContent = message; };
   const newId = () => (typeof crypto !== 'undefined' && crypto.randomUUID)
@@ -124,7 +130,9 @@
     const title = els.title.value.trim();
     if (!title) return;
     todos = [{ id: newId(), title, done: false }, ...todos];
-    els.form.reset(); showStatus('追加しました'); save(); render();
+    els.form.reset();
+    if (save()) showStatus('追加しました');
+    render();
   });
   els.search.addEventListener('input', render);
   els.filter.addEventListener('change', render);
@@ -138,11 +146,12 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('想定外のデータ形式');
-      const imported = data.filter(x => typeof x.title === 'string' && typeof x.completed === 'boolean')
-        .map(({ title, completed }) => ({ id: newId(), title, done: completed }));
+      const imported = data.filter(x => typeof x.title === 'string' && x.title.trim().length > 0 && x.title.trim().length <= 100 && typeof x.completed === 'boolean')
+        .map(({ title, completed }) => ({ id: newId(), title: title.trim(), done: completed }));
       todos = [...todos, ...imported];
-      save(); render();
-      showStatus(`${imported.length} 件読み込みました（外部API GET）`);
+      const saved = save();
+      render();
+      if (saved) showStatus(`${imported.length} 件読み込みました（外部API GET）`);
     } catch (error) {
       console.error(error);
       showStatus(`読み込みに失敗しました: ${error.message}`);
