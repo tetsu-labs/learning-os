@@ -1,4 +1,4 @@
-# Task API – Java/Spring Boot ハンズオン v0.1
+# Task API – Java/Spring Boot ハンズオン v0.3
 
 Java 21 / Spring Boot 3.5.16 / Spring Data JPA / H2 / JUnit
 
@@ -51,5 +51,10 @@ docker compose logs --tail=100 app
 
 ## 制限
 ローカル学習用で認証・認可は未実装。公開インターネットにそのままデプロイしないこと。
-`ddl-auto=update`は開発専用。実務ではFlyway等によるマイグレーションを採用する。
+Flywayでスキーマを管理し、Hibernateはvalidateを使用する。旧DBからの移行注意事項は [運用演習](docs/operations.md) を参照。
 GitHub Actionsで `mvn test` を実行する設定があります。CI成功は別途確認が必要です。
+
+## 運用演習
+- `/actuator/health` で状態確認
+- CIでコンテナ再作成後のデータ保持を検証
+- `infra/` はECR・CloudWatch LogsのTerraform初期構成（未デプロイ）
