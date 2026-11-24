@@ -1,4 +1,4 @@
-# Task API – Java/Spring Boot ハンズオン v0.3
+# Task API – Java/Spring Boot ハンズオン v1.0-rc1
 
 Java 21 / Spring Boot 3.5.16 / Spring Data JPA / H2 / JUnit
 
@@ -58,3 +58,7 @@ GitHub Actionsで `mvn test` を実行する設定があります。CI成功は�
 - `/actuator/health` で状態確認
 - CIでコンテナ再作成後のデータ保持を検証
 - `infra/` はECR・CloudWatch LogsのTerraform初期構成（未デプロイ）
+
+## 総合教材
+[学習順・演習・解答](docs/study-guide.md) / [証跡テンプレート](docs/evidence-template.md)
+AWS実環境およびv0.3以降のCIは未検証。正式版ではなくリリース候補。
