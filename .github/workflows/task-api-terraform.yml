@@ -1,0 +1,24 @@
+name: Task API Terraform validation
+on:
+  push:
+    paths:
+      - 'examples/task-api/infra/**'
+      - '.github/workflows/task-api-terraform.yml'
+  pull_request:
+    paths:
+      - 'examples/task-api/infra/**'
+      - '.github/workflows/task-api-terraform.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/task-api/infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false
+      - run: terraform validate
