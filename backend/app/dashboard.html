@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning OS</title><style>
+body{font:16px system-ui;max-width:960px;margin:24px auto;padding:0 16px;background:#f5f7fa;color:#172334}section{background:white;padding:18px;margin:16px 0;border:1px solid #dce2ea;border-radius:12px}input,select,button{font:inherit;padding:9px;margin:4px;max-width:95%}button{cursor:pointer}article{border-top:1px solid #ddd;padding:12px 0}small{color:#526174}progress{width:100%}#status{white-space:pre-wrap}label{display:block}
+</style><h1>Learning OS</h1><p id="status" role="status" aria-live="polite"></p>
+<section><h2>学習項目登録</h2><form id="register">
+<label>ID <input name="concept_id" required placeholder="ospf"></label>
+<label>名称 <input name="name" required></label>
+<label>分野 <select name="type"><option>ccna</option><option>aws</option><option>linux</option><option>java</option><option>fe</option><option>word</option><option>other</option></select></label>
+<label>カテゴリ <input name="category" required></label><label>定義 <input name="definition" required></label><button>登録</button></form></section>
+<section><h2>今日の復習 <span id="count"></span></h2><div id="reviews"></div></section>
+<section><h2>弱点一覧</h2><div id="concepts"></div><button id="download">Anki TSV出力</button></section>
+<script>
+const base='/api/v2', status=document.querySelector('#status');
+async function api(path,body){const r=await fetch(base+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return r.json()}
+function el(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function render(items,id,review){const root=document.getElementById(id);root.replaceChildren();if(!items.length)el('p','学習項目がありません',root);for(const c of items){const a=el('article','',root);el('strong',c.name,a);el('p','弱点 '+c.weakness_score+' / 100 ・習熟 '+c.mastery_score+' / 100',a);const p=el('progress','',a);p.max=100;p.value=c.mastery_score;const d=el('details','',a);el('summary','定義を確認',d);el('p',c.definition,d);if(review){for(const [label,type] of [['思い出せた','recall_success'],['思い出せない','recall_failure']]){const b=el('button',label,a);b.onclick=async()=>{b.disabled=true;try{await api('/events',{concept_id:c.concept_id,source:'daily_review',event_type:type});await refresh();status.textContent='復習を保存しました'}catch(e){status.textContent=e.message;b.disabled=false}}}}}}
+async function refresh(){const [all,due]=await Promise.all([api('/concepts'),api('/reviews')]);render(all.sort((a,b)=>b.weakness_score-a.weakness_score),'concepts',false);render(due,'reviews',true);document.querySelector('#count').textContent=due.length+'件'}
+document.querySelector('#register').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{await api('/concepts',{...Object.fromEntries(new FormData(e.target)),importance:.9});e.target.reset();await refresh();status.textContent='登録しました'}catch(err){status.textContent=err.message}finally{b.disabled=false}};
+document.querySelector('#download').onclick=async()=>{try{const r=await fetch(base+'/anki');if(!r.ok)throw Error(await r.text());const u=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=u;a.download='learning-os-anki.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){status.textContent=e.message}};
+refresh().catch(e=>status.textContent=e.message);
+</script></html>
