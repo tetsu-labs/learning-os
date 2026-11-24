@@ -41,3 +41,10 @@ JDK21、Maven、Dockerを準備し、examples/task-apiで mvn test、docker comp
 
 ## 完了判定
 全章の合格条件と証跡を満たすまで実習完了とはしない。AWS実習は料金承認、TLS、最小権限DBユーザー、状態管理を整備してから行う。
+
+## 追加教材（順に実施）
+1. [知識編](knowledge.md)
+2. [演習50問](exercises-50.md)
+3. [改修10問](refactoring-10.md)
+4. [障害10問](troubleshooting-10.md)
+5. [卒業試験](graduation-exam.md)
