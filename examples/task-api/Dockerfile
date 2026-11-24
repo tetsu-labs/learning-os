@@ -7,6 +7,7 @@ RUN mvn -B package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --uid 10001 appuser
 COPY --from=build /build/target/task-api-0.1.0.jar app.jar
 USER appuser
