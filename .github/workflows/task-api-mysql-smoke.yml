@@ -54,6 +54,19 @@ jobs:
           assert call('GET', f'/{ident}')[0] == 404
           print('API smoke assertions passed')
           PY
+      - name: Verify persistence across container recreation
+        run: |
+          curl -fsS -X POST http://127.0.0.1:8080/tasks -H 'Content-Type: application/json' -d '{"title":"Persistence check"}' > /tmp/task.json
+          docker compose down
+          docker compose up -d
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/tasks > /tmp/tasks.json; then
+              python3 -c 'import json; t=json.load(open("/tmp/task.json")); assert t in json.load(open("/tmp/tasks.json"))'
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
       - name: Show container logs on failure
         if: failure()
         run: docker compose logs --no-color
