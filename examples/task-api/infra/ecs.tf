@@ -37,6 +37,13 @@ resource "aws_ecs_task_definition" "app" {
     image = "${aws_ecr_repository.app.repository_url}:${var.image_tag}"
     essential = true
     portMappings = [{ containerPort = 8080 }]
+    healthCheck = {
+      command = ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health || exit 1"]
+      interval = 30
+      timeout = 5
+      retries = 3
+      startPeriod = 90
+    }
     environment = [
       { name = "SPRING_PROFILES_ACTIVE", value = "mysql" },
       { name = "DB_HOST", value = aws_db_instance.lab.address },
@@ -59,6 +66,13 @@ resource "aws_ecs_service" "app" {
   cluster = aws_ecs_cluster.lab.id
   task_definition = aws_ecs_task_definition.app.arn
   desired_count = var.desired_count
+  deployment_circuit_breaker {
+    enable = true
+    rollback = true
+  }
+  lifecycle {
+    ignore_changes = [task_definition]
+  }
   launch_type = "FARGATE"
   platform_version = "1.4.0"
   network_configuration {
