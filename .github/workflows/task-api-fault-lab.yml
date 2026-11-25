@@ -1,0 +1,16 @@
+name: Task API fault lab
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'examples/task-api/scripts/fault-lab.sh'
+      - '.github/workflows/task-api-fault-lab.yml'
+permissions:
+  contents: read
+jobs:
+  fault-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash examples/task-api/scripts/fault-lab.sh
