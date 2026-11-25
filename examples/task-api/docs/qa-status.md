@@ -1,6 +1,7 @@
 # 品質保証状況
-Java演習1–35のJUnitテストを追加。CI結果未確認。
-SQL・MockMvc・運用コマンドの個別自動検証は未完了。
-改修10問の模範設計を追加（実装・実行未確認）。
-障害10問の実行検証とAWS検証は未完了。
-正式版への昇格は保留。
+- Java 35問、H2 SQL 5問、MockMvc 5問のテストコードを追加。運用5問は既存CI工程に対応。最新結果未確認。
+- 改修10問の模範設計を追加。完全な実装解答は未完成。
+- 2026-11-26: ユーザー提供のGitHub Actions画面で Task API fault lab #1 (main, 2m56s, ci: run isolated fault scenarios) の成功を確認。スクリプト上は障害1,2,3,4,6とデータ保持の確認を含む。個別ログ未取得。
+- MySQL smoke 41回、Task API tests 46回、Terraform validation 5回と一覧に表示。回数のみで最新成功は判定しない。DB停止復旧の新規テスト結果は未確認。
+- AWS deployment 0回。実環境未検証。
+- 障害7–9の自動検証未作成、10は机上演習。正式版への昇格は保留。
