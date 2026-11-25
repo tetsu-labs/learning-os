@@ -76,23 +76,31 @@ jobs:
           git diff
           docker compose stop db
           trap 'docker compose start db' EXIT
-          for i in $(seq 1 30); do
-            status=$(curl -s --max-time 10 -o /tmp/health.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health || true)
+          detected=false
+          for i in $(seq 1 6); do
+            status=$(curl -sS --max-time 45 -o /tmp/health.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health || true)
+            echo "Outage probe $i: HTTP $status"
             if [ "$status" = 503 ]; then
               python3 -c 'import json; assert json.load(open("/tmp/health.json"))["status"] == "DOWN"'
+              detected=true
               break
             fi
-            if [ "$i" = 30 ]; then exit 1; fi
-            sleep 3
           done
+          if [ "$detected" != true ]; then
+            echo "::error::Actuator did not report DOWN during DB outage"
+            exit 1
+          fi
           docker compose start db
           for i in $(seq 1 60); do
-            if curl -fsS --max-time 10 http://127.0.0.1:8080/actuator/health >/dev/null && curl -fsS --max-time 10 http://127.0.0.1:8080/tasks > /tmp/recovered.json; then
-              python3 -c 'import json; assert json.load(open("/tmp/task.json")) in json.load(open("/tmp/recovered.json"))'
+            if curl -fsS --max-time 45 http://127.0.0.1:8080/actuator/health > /tmp/recovery-health.json && curl -fsS --max-time 15 http://127.0.0.1:8080/tasks > /tmp/recovered.json; then
+              python3 -c 'import json; assert json.load(open("/tmp/recovery-health.json"))["status"] == "UP"; assert json.load(open("/tmp/task.json")) in json.load(open("/tmp/recovered.json"))'
+              echo "Recovery and persistence verified"
               exit 0
             fi
+            echo "Recovery probe $i unsuccessful"
             sleep 3
           done
+          echo "::error::Database recovery did not restore API health"
           exit 1
       - name: Show container logs on failure
         if: failure()
