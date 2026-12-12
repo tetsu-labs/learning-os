@@ -13,3 +13,13 @@ jobs:
       - run: python -m pip install pytest httpx -r backend/requirements.txt
       - run: python -m pytest -q tests
       - run: python -c "from backend.app.main import app; assert app"
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest pytest-playwright -r backend/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q browser_tests --browser chromium
