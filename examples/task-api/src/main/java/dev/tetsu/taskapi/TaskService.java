@@ -13,7 +13,7 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public List<TaskResponse> list() {
-        return repository.findAll().stream().map(TaskResponse::from).toList();
+        return repository.findAllByOwner(owner()).stream().map(TaskResponse::from).toList();
     }
 
     @Transactional(readOnly = true)
@@ -21,7 +21,7 @@ public class TaskService {
 
     @Transactional
     public TaskResponse create(String title) {
-        return TaskResponse.from(repository.save(new Task(title)));
+        return TaskResponse.from(persist(new Task(title,owner())));
     }
 
     @Transactional
@@ -39,7 +39,7 @@ public class TaskService {
 
     @Transactional
     public TaskResponse revise(long id,String title,java.time.LocalDate dueDate){
-        Task t=find(id);t.revise(title,dueDate);return TaskResponse.from(t);
+        Task t=find(id);t.revise(title,dueDate);return TaskResponse.from(persist(t));
     }
     @Transactional(readOnly=true)
     public List<TaskResponse> search(Boolean completed,int page,int size,String sort,String direction){
@@ -48,10 +48,28 @@ public class TaskService {
         var order=org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.fromString(direction),sort);
         if(!sort.equals("id"))order=order.and(org.springframework.data.domain.Sort.by("id"));
         var request=org.springframework.data.domain.PageRequest.of(page,size,order);
-        return (completed==null?repository.findAll(request):repository.findByCompleted(completed,request)).map(TaskResponse::from).getContent();
+        return (completed==null?repository.findByOwner(owner(),request):repository.findByOwnerAndCompleted(owner(),completed,request)).map(TaskResponse::from).getContent();
+    }
+    private String owner(){
+        var a=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if(a==null||a instanceof org.springframework.security.authentication.AnonymousAuthenticationToken) return "legacy";
+        return a.getName();
+    }
+    private Task persist(Task t){
+        try{return repository.saveAndFlush(t);}
+        catch(org.springframework.dao.DataIntegrityViolationException e){
+            Throwable cause=e;
+            while(cause!=null){
+                if(cause instanceof java.sql.SQLException sql &&
+                    ("23505".equals(sql.getSQLState())||sql.getErrorCode()==1062))
+                    throw new ResponseStatusException(HttpStatus.CONFLICT,"Duplicate title");
+                cause=cause.getCause();
+            }
+            throw e;
+        }
     }
     private Task find(long id) {
-        return repository.findById(id)
+        return repository.findByIdAndOwner(id,owner())
           .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found"));
     }
 }
