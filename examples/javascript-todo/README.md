@@ -1,5 +1,21 @@
 # JavaScript実務入門 — ToDoアプリで一巡
 
+> **2026年12月改訂:** JavaScript基礎からTypeScript実務へ進むため、[TypeScript + Node.js API演習](./typescript-api/README.md) を追加しました。従来のブラウザ版は基礎演習として残しています。
+
+## 最短学習パス（推定120〜200時間）
+
+| 段階 | 目安 | 到達課題 |
+|---|---:|---|
+| JS基礎・ブラウザ | 20〜30時間 | CRUD・fetch・DevToolsでの不具合調査 |
+| TS基礎・型設計 | 25〜40時間 | strict・union・unknown・narrowing・Generics |
+| Node.js API・DB | 30〜50時間 | HTTP CRUD・入力検証・SQLite永続化 |
+| 実務模擬開発 | 45〜80時間 | テスト、CI、変更レビュー、障害再現 |
+
+**今の実装状況:** JSブラウザ版とPlaywrightテストは既存、TypeScript API（メモリ永続性なし）・Node標準テスト・CIを追加。SQLite、ブラウザとAPIの統合、外部配備、初見課題合格は未達。時間は学習計画用の概算であり、実務能力の保証ではありません。
+
+**優先順位:** インフラ・クラウド職の補助スキルとして、Reactより先にNode.js API、AWS連携、自動化、CI/CDを重視。
+
+
 この教材はJavaScript基礎からAPI連携までを**一つの動くアプリ**で確認するための学習資産です。元スレの重複説明を統合し、ジュニア開発者へ進むための判断基準を整理しています。
 
 ## 起動
