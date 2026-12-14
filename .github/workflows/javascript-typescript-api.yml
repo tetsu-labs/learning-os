@@ -1,0 +1,24 @@
+name: JavaScript to TypeScript API CI
+on:
+  push:
+    paths:
+      - 'examples/javascript-todo/typescript-api/**'
+      - '.github/workflows/javascript-typescript-api.yml'
+  pull_request:
+    paths:
+      - 'examples/javascript-todo/typescript-api/**'
+  workflow_dispatch:
+jobs:
+  typecheck-and-api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/javascript-todo/typescript-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
