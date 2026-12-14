@@ -12,6 +12,10 @@ public class Task {
     @Column(nullable = false)
     private boolean completed;
 
+    @Column(name="due_date")
+    private java.time.LocalDate dueDate;
+    public java.time.LocalDate getDueDate(){return dueDate;}
+    public void revise(String title, java.time.LocalDate dueDate){this.title=title;this.dueDate=dueDate;}
     protected Task() {}
     public Task(String title) { this.title = title; }
     public Long getId() { return id; }
