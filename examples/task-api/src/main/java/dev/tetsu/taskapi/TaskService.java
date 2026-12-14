@@ -37,6 +37,19 @@ public class TaskService {
         repository.delete(task);
     }
 
+    @Transactional
+    public TaskResponse revise(long id,String title,java.time.LocalDate dueDate){
+        Task t=find(id);t.revise(title,dueDate);return TaskResponse.from(t);
+    }
+    @Transactional(readOnly=true)
+    public List<TaskResponse> search(Boolean completed,int page,int size,String sort,String direction){
+        if(page<0||size<1||size>100||!List.of("id","title").contains(sort)||!List.of("asc","desc").contains(direction))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid paging or sort");
+        var order=org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.fromString(direction),sort);
+        if(!sort.equals("id"))order=order.and(org.springframework.data.domain.Sort.by("id"));
+        var request=org.springframework.data.domain.PageRequest.of(page,size,order);
+        return (completed==null?repository.findAll(request):repository.findByCompleted(completed,request)).map(TaskResponse::from).getContent();
+    }
     private Task find(long id) {
         return repository.findById(id)
           .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found"));
