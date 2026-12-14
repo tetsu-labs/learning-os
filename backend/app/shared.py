@@ -40,3 +40,20 @@ def reviews(limit: int = Query(20, ge=10, le=30)):
 def anki():
     export = ExportService()
     return export.anki_tsv(export.select_for_anki(store.concepts()))
+
+import csv
+from pydantic import BaseModel, Field
+from typing import Literal
+from core.storage.transfer import import_cards
+
+class ImportRequest(BaseModel):
+    text: str = Field(max_length=5_000_000)
+    kind: str = "word"
+    delimiter: Literal[",", "\t"] = ","
+
+@router.post("/import")
+def import_csv(payload: ImportRequest):
+    try:
+        return import_cards(store, payload.text, payload.kind, payload.delimiter)
+    except (ValueError, csv.Error) as exc:
+        raise HTTPException(422, str(exc)) from exc
