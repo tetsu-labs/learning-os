@@ -28,3 +28,48 @@ chrome.storage.local.get(["selection","pendingCapture"]).then(({selection,pendin
 });
 form.onsubmit=e=>{e.preventDefault();run(true)};
 retry.onclick=()=>run(false);
+
+// Reports query only the existing local Learning OS service.
+const reportStatus=document.querySelector("#reportStatus"), ranking=document.querySelector("#ranking");
+let reportBusy=false;
+function downloadReport(data,filename,type){
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function getReport(kind){
+  if(reportBusy)return;
+  reportBusy=true;
+  const buttons=["progress","json","csv"].map(id=>document.getElementById(id));
+  buttons.forEach(b=>b.disabled=true);
+  reportStatus.textContent="取得中…";
+  try{
+    if(kind==="csv"){
+      const response=await fetch(base+"/pingt/ccna/csv",{signal:AbortSignal.timeout(10000)});
+      if(!response.ok)throw Error("HTTP "+response.status);
+      downloadReport(await response.arrayBuffer(),"pingt-ccna.csv","text/csv;charset=utf-8");
+    }else{
+      const report=await request("/pingt/ccna");
+      if(kind==="json")downloadReport(JSON.stringify(report,null,2),"pingt-ccna.json","application/json");
+      ranking.replaceChildren();
+      const topicRanking=document.querySelector("#topicRanking");
+      topicRanking.replaceChildren();
+      for(const [target, rows] of [[ranking,report.categories],[topicRanking,report.topics.slice(0,10)]]){
+      for(const row of rows){
+        const li=document.createElement("li");
+        li.textContent=row.label+"：誤答 "+row.incorrect+"/"+row.attempts+"、正答率 "+row.accuracy_pct+"%"+(row.low_sample?"（5件未満）":"");
+        target.append(li);
+      }}
+      if(kind==="progress"){
+        reportStatus.textContent=report.attempts===0?"CCNAの本人記録がまだありません。":report.attempts+"件・正答率 "+report.accuracy_pct+"%（誤答数順、未記録分は対象外）";
+        return;
+      }
+    }
+    reportStatus.textContent="保存ダイアログまたはダウンロード履歴を確認してください";
+  }catch(err){reportStatus.textContent="取得失敗："+err.message+"。Learning OSのローカルサーバーを確認してください。"}
+  finally{reportBusy=false;buttons.forEach(b=>b.disabled=false);}
+}
+document.querySelector("#progress").onclick=()=>getReport("progress");
+document.querySelector("#json").onclick=()=>getReport("json");
+document.querySelector("#csv").onclick=()=>getReport("csv");
