@@ -33,3 +33,30 @@ test("lost registration response is recovered",async()=>{
  });
  assert.equal(concepts.length,1);
 });
+test("answer preserves manually entered category when concept already exists",async()=>{
+ const existing={concept_id:"existing",name:"ospf",type:"ccna",category:"old"};
+ await deliver(item,async(path,body)=>{
+  if(path==="/concepts")return [existing];
+  assert.equal(body.result,false);
+  assert.deepEqual(body.context,{category:"routing"});
+ });
+});
+test("Reader ignores Ping-t selections without disabling unrelated pages",async()=>{
+  const vm=require("node:vm");
+  const fs=require("node:fs");
+  const path=require("node:path");
+  let click,stored=[];
+  const chrome={
+    runtime:{onInstalled:{addListener(){}}},
+    contextMenus:{onClicked:{addListener(fn){click=fn;}}},
+    storage:{local:{async set(value){stored.push(value);}}},
+    action:{async setBadgeText(){}}
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"worker.js"),"utf8"),{chrome,URL});
+  await click({menuItemId:"learn",pageUrl:"https://mondai.ping-t.com/path",selectionText:"not copied"});
+  await click({menuItemId:"learn",pageUrl:"https://example.com/",frameUrl:"https://ping-t.com/path",selectionText:"not copied"});
+  assert.equal(stored.length,0);
+  await click({menuItemId:"learn",pageUrl:"https://example.com/",selectionText:"OSPF"});
+  assert.equal(stored.length,1);
+  assert.equal(stored[0].selection,"OSPF");
+});

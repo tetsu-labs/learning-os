@@ -12,6 +12,11 @@ async function deliver(item, request) {
       c=match;
     }
   }
-  await request("/events",{event_id:item.event_id,concept_id:c.concept_id,source:item.event==="encounter"?"web_reader":"pingt",event_type:item.event,timestamp:item.timestamp});
+  const event = {event_id:item.event_id,concept_id:c.concept_id,source:item.event==="encounter"?"web_reader":"pingt",event_type:item.event,timestamp:item.timestamp};
+  if (item.event !== "encounter") {
+    event.result = item.event === "correct_answer";
+    event.context = {category:item.category || c.category || "general"};
+  }
+  await request("/events",event);
 }
 if(typeof module!=="undefined") module.exports={deliver};

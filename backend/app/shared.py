@@ -111,3 +111,17 @@ async def stage_restore(request: Request):
         except (OSError, ValueError, sqlite3.DatabaseError) as exc:
             raise HTTPException(422, "Backup could not be verified") from exc
     return {"filename": target.name, "active_database_changed": False}
+
+# Personal answer-history reports, not a scraper or a question bank export.
+from modules.exam_navigator.progress import ccna_report, report_csv
+from fastapi.responses import JSONResponse, Response
+
+@router.get("/pingt/ccna")
+def pingt_ccna_progress():
+    return JSONResponse(ccna_report(store), headers={"Cache-Control": "no-store"})
+
+@router.get("/pingt/ccna/csv")
+def pingt_ccna_csv():
+    return Response(report_csv(ccna_report(store)), media_type="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="pingt-ccna.csv"',
+                             "Cache-Control": "no-store"})
