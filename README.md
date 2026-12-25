@@ -58,3 +58,7 @@ docs/        architecture / plugin specs
 - Third-party question datasets and explanations are not distributed in this repository.
 - Personal learning histories remain user-owned data.
 - The architecture must remain portable to a future web application.
+
+## Cross-thread handoff
+
+別スレから開発を継続するときは、[引き継ぎ要点・実データでの完了条件・公開方針案](docs/THREAD_HANDOFF.md)と[統合設計](docs/INTEGRATION.md)を最初に参照してください。実装状況は最新コードと検証記録で確認し、過去の完成度％は進捗指標に使用しません。
