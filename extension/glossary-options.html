@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Learning OS — 即時用語辞書</title>
+<style>
+body{max-width:820px;margin:36px auto;padding:0 18px;font:15px/1.6 system-ui;color:#182333;background:#f5f7fa}h1{font-size:25px}h2{font-size:19px}section{background:#fff;border:1px solid #dbe2e9;border-radius:12px;padding:18px;margin:14px 0}label{display:block;margin:9px 0}input,select,button,textarea{font:inherit}button{background:#e4ecf5;border:1px solid #b0c1d5;border-radius:6px;padding:7px 12px;cursor:pointer}button:disabled{opacity:.6}textarea{width:100%;box-sizing:border-box;min-height:76px}input[type=search],input[type=text]{width:min(100%,350px);box-sizing:border-box;padding:6px}#status{white-space:pre-wrap;min-height:24px;color:#315372}article{border-top:1px solid #dbe2e9;margin-top:10px;padding-top:10px}small{color:#53627a}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+<h1>即時用語辞書</h1>
+<p>Ping-tで語句を選択、またはAltを押しながら語句にカーソルを合わせると、同じ画面で定義を表示します。</p>
+<section><h2>設定</h2><label>学習分野 <select id="domain"><option value="ccna">CCNA</option><option value="aws">AWS</option><option value="linux">Linux</option><option value="fe">基本情報</option><option value="it">IT技術英語</option><option value="other">その他</option></select></label>
+<label><input type="checkbox" id="enabled" checked> Ping-tの辞書を有効にする</label>
+<label><input type="checkbox" id="auto"> 未登録の選択語句を自動でAIに問い合わせ、辞書に保存する（API料金が発生する場合あり）</label>
+<small>AIに送信するのは選択した語句と学習分野のみ。Altホバーはローカル検索のみ。AI回答は未校閲です。</small><br><button id="save">設定を保存</button></section>
+<section><h2>Ankiデータを取り込む</h2><label>分野 <select id="importDomain"><option value="auto">ファイル名から自動判定（v5対応）</option><option value="ccna">CCNA</option><option value="aws">AWS</option><option value="linux">Linux</option><option value="it">IT技術英語（共通）</option><option value="fe">基本情報</option><option value="other">その他</option></select></label><label>ファイル（UTF-8 TSV / CSV、表・裏・タグ） <input id="files" type="file" multiple accept=".tsv,.csv,.txt"></label><small>ZIPは展開してTSVを選択。Ankiの既存カード、学習履歴は書き換えません。定義型に変換できない問題文はスキップします。</small><br><button id="import">取り込む</button></section>
+<section><h2>辞書の検索・修正</h2><div class="row"><input id="search" type="search" placeholder="例：OSPF"><button id="export">辞書をJSONで保存</button></div><p id="count"></p><div id="results"></div>
+<h3>手動登録・修正</h3><label>語句 <input id="editTerm" type="text" maxlength="100"></label><label>分野 <select id="editDomain"><option value="ccna">CCNA</option><option value="aws">AWS</option><option value="linux">Linux</option><option value="it">IT技術英語</option><option value="fe">基本情報</option><option value="other">その他</option></select></label><label>定義<textarea id="editDefinition" maxlength="2500"></textarea></label><button id="edit">保存</button></section>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="glossary.js"></script><script src="glossary-options.js"></script></html>

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Learning OS Reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "permissions": [
     "contextMenus",
     "storage"
@@ -14,5 +14,18 @@
   },
   "action": {
     "default_popup": "popup.html"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ping-t.com/*",
+        "https://*.ping-t.com/*"
+      ],
+      "js": [
+        "glossary-panel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "glossary-options.html"
 }
