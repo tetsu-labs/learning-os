@@ -47,3 +47,28 @@ $("export").onclick=()=>{
   const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="learning-os-glossary.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 run(async()=>{const s=await refresh();$("domain").value=s.domain;$("auto").checked=s.autoAI;$("enabled").checked=s.enabled;});
+
+async function authStatus(){
+  try{
+    const r=await send("authStatus");
+    $("authStatus").textContent=r.provider==="api"?"通常APIモード（別途課金）":r.pending?"認証待ち":r.connected?"接続済み · "+r.account:r.error||"ChatGPT未接続";
+    $("authConnect").disabled=r.pending||r.provider==="api";
+    $("authDisconnect").disabled=r.pending||!r.connected;
+    return r;
+  }catch(e){$("authStatus").textContent="ローカルバックエンドに接続できません";}
+}
+$("authCheck").onclick=authStatus;
+$("authConnect").onclick=()=>run(async()=>{
+  const r=await send("authStart"), url=new URL(r.url);
+  if(url.origin!=="https://auth.openai.com"||url.pathname!=="/api/accounts/authorize")throw Error("認証URLが不正です");
+  await chrome.tabs.create({url:r.url});
+  await authStatus();
+  for(let i=0;i<150;i++){await new Promise(resolve=>setTimeout(resolve,2000));const s=await authStatus();if(!s?.pending)break;}
+});
+$("authDisconnect").onclick=()=>run(async()=>{
+  if(!confirm("ChatGPTとの接続を解除しますか？"))return;
+  const r=await send("authSignout");
+  await authStatus();
+  status(r.revoked?"接続を解除しました":"ローカル接続を解除しました。ChatGPT設定でもアクセスを解除してください。");
+});
+authStatus();

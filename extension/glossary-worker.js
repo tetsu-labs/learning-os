@@ -35,10 +35,11 @@ async function requestAI(term, domain) {
     if(first.length) return {matches:first,cached:true};
     const r=await fetch("http://127.0.0.1:8000/api/v2/glossary/define",{
       method:"POST",headers:{"Content-Type":"application/json","X-Learning-OS-Glossary":"1"},
-      body:JSON.stringify({term,domain}),signal:AbortSignal.timeout(20000)
+      body:JSON.stringify({term,domain}),signal:AbortSignal.timeout(60000)
     });
     if(!r.ok) {
-      if(r.status===503) throw Error("AI未設定です。バックエンドとOPENAI_API_KEYを確認してください");
+      if(r.status===503) throw Error("AI未設定です。辞書設定でChatGPTに接続してください");
+      if(r.status===401||r.status===403) throw Error("ChatGPT認証・利用許可を確認してください");
       if(r.status===429) throw Error("問い合わせ上限です。少し待ってください");
       throw Error("AI問い合わせに失敗しました (HTTP "+r.status+")");
     }
@@ -78,6 +79,14 @@ async function handle(msg, sender) {
     return {matches:[],term,domain};
   }
   if(kind!=="extension") throw Error("設定操作は拡張機能内で行ってください");
+  if(["glossary:authStatus","glossary:authStart","glossary:authSignout"].includes(msg.type)) {
+    const action={"glossary:authStatus":"status","glossary:authStart":"start","glossary:authSignout":"signout"}[msg.type];
+    const r=await fetch("http://127.0.0.1:8000/api/v2/glossary/auth/"+action,{
+      method:"POST",headers:{"X-Learning-OS-Glossary":"1"},signal:AbortSignal.timeout(25000)
+    });
+    if(!r.ok) throw Error("ChatGPT接続操作に失敗しました (HTTP "+r.status+")");
+    return await r.json();
+  }
   if(msg.type==="glossary:import") return saveEntries(msg.entries);
   if(msg.type==="glossary:list") return {entries:await entries(),settings:s};
   if(msg.type==="glossary:configure") {

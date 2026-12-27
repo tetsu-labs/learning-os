@@ -10,6 +10,7 @@ from collections import deque
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
+from . import chatgpt_plan
 from pydantic import BaseModel, ConfigDict, Field
 
 router = APIRouter(prefix="/api/v2/glossary")
@@ -60,8 +61,7 @@ def request_definition(term: str, domain: str, key: str) -> str:
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
         raise HTTPException(502, "AI definition unavailable") from None
 
-@router.post("/define")
-def define(payload: DefineRequest, request: Request):
+def require_local(request: Request):
     # A normal website cannot attach this custom header without CORS preflight.
     # Reject web origins / DNS rebinding and non-loopback connections.
     origin = request.headers.get("origin", "")
@@ -70,12 +70,46 @@ def define(payload: DefineRequest, request: Request):
         or request.headers.get("x-learning-os-glossary") != "1"
         or (origin and not re.fullmatch(r"chrome-extension://[a-p]{32}", origin))):
         raise HTTPException(403, "Use local Learning OS extension")
+def provider():
+    return os.getenv("LEARNING_OS_GLOSSARY_PROVIDER", "chatgpt")
+
+def plan_call(fn):
+    try:
+        return fn()
+    except chatgpt_plan.PlanError as exc:
+        raise HTTPException(exc.status, str(exc)) from None
+
+@router.post("/auth/status")
+def auth_status(request: Request):
+    require_local(request)
+    return {"provider": provider(), **plan_call(chatgpt_plan.status)}
+
+@router.post("/auth/start")
+def auth_start(request: Request):
+    require_local(request)
+    if provider() != "chatgpt":
+        raise HTTPException(409, "ChatGPT plan provider is disabled")
+    return plan_call(chatgpt_plan.begin)
+
+@router.post("/auth/signout")
+def auth_signout(request: Request):
+    require_local(request)
+    return plan_call(chatgpt_plan.signout)
+
+@router.post("/define")
+def define(payload: DefineRequest, request: Request):
+    require_local(request)
     term = payload.term.strip()
     if not term or re.search(r"[\r\n?？。！？]", term) or "://" in term:
         raise HTTPException(422, "Select a term, not a question")
     key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not key:
+    mode = provider()
+    if mode == "api" and not key:
         raise HTTPException(503, "AI not configured")
+    if mode == "chatgpt" and not plan_call(chatgpt_plan.status)["connected"]:
+        raise HTTPException(503, "Sign in with ChatGPT first")
+    if mode not in ("api", "chatgpt"):
+        raise HTTPException(503, "Invalid AI provider")
     with _rate_lock:
         now = time.monotonic()
         while _recent and now - _recent[0] >= WINDOW:
@@ -83,4 +117,4 @@ def define(payload: DefineRequest, request: Request):
         if len(_recent) >= LIMIT:
             raise HTTPException(429, "Local dictionary rate limit")
         _recent.append(now)
-    return {"definition": request_definition(term, payload.domain, key), "source": "ai"}
+    return {"definition": (plan_call(lambda: chatgpt_plan.definition(term, payload.domain)) if mode == "chatgpt" else request_definition(term, payload.domain, key)), "source": "ai"}

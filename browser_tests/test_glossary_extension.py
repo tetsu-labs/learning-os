@@ -57,12 +57,17 @@ def eventually(page, predicate):
     raise AssertionError("Expected browser state not reached")
 
 def test_glossary_browser(playwright, tmp_path, monkeypatch, local_api):
+    monkeypatch.setenv("LEARNING_OS_GLOSSARY_PROVIDER", "chatgpt")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     calls = []
-    def fake(term, domain, key):
+    connected = False
+    def fake_status():
+        return {"connected": connected, "pending": False, "account": "test@example.invalid" if connected else "", "error": ""}
+    monkeypatch.setattr(glossary.chatgpt_plan, "status", fake_status)
+    def fake(term, domain):
         calls.append((term, domain))
         return "テスト用AI定義。"
-    monkeypatch.setattr(glossary, "request_definition", fake)
+    monkeypatch.setattr(glossary.chatgpt_plan, "definition", fake)
     context = playwright.chromium.launch_persistent_context(
         str(tmp_path / "profile"), channel="chromium", headless=True,
         args=["--disable-extensions-except=" + str(EXT), "--load-extension=" + str(EXT)])
@@ -72,6 +77,7 @@ def test_glossary_browser(playwright, tmp_path, monkeypatch, local_api):
         options = context.new_page()
         options.goto(f"chrome-extension://{eid}/glossary-options.html")
         expect(options.locator("#count")).to_contain_text("0件登録")
+        expect(options.locator("#authStatus")).to_contain_text("ChatGPT未接続")
         options.locator("#files").set_input_files({
             "name": "01_CCNA.tsv", "mimeType": "text/tab-separated-values",
             "buffer": "OSPF\t<b>リンクステート型</b>\nVLAN\t仮想LAN\n".encode()})
@@ -98,7 +104,9 @@ def test_glossary_browser(playwright, tmp_path, monkeypatch, local_api):
         page.locator("#unknown").dblclick()
         eventually(page, lambda: "AI未設定" in shadow_text(cdp))
         assert calls == []
-        monkeypatch.setenv("OPENAI_API_KEY", "test-only-not-real")
+        connected = True
+        options.locator("#authCheck").click()
+        expect(options.locator("#authStatus")).to_contain_text("接続済み")
         page.keyboard.press("Escape")
         page.locator("#unknown").dblclick()
         eventually(page, lambda: "テスト用AI定義" in shadow_text(cdp))

@@ -9,6 +9,7 @@ def test_dictionary_endpoint(monkeypatch):
     path = "/api/v2/glossary/define"
     headers = {"X-Learning-OS-Glossary": "1", "Origin": "chrome-extension://" + "a"*32}
     data = {"term": "OSPF", "domain": "ccna"}
+    monkeypatch.setenv("LEARNING_OS_GLOSSARY_PROVIDER", "api")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert client.post(path, json=data, headers=headers).status_code == 503
     assert client.post(path, json=data).status_code == 403
