@@ -4,9 +4,11 @@ from .models import LearningBundle
 from .engines import WeaknessEngine, PatternClassifier, ReviewScheduler
 
 from .shared import router, store
+from .glossary import router as glossary_router
 
 app = FastAPI(title="Learning OS API", version="0.1.0")
 app.include_router(router)
+app.include_router(glossary_router)
 weakness_engine = WeaknessEngine()
 pattern_classifier = PatternClassifier()
 review_scheduler = ReviewScheduler()
